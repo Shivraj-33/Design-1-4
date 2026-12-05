@@ -1,0 +1,8 @@
+{
+  "name": "Dr. Arjun Mehta — Academic Portfolio Template",
+  "description": "A reusable editorial single-page academic portfolio template for professors, researchers, and academic directors featuring fictional sample data. Designed by Incubation Centre.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
