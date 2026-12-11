@@ -6,8 +6,10 @@ import {
   type ContactFormErrors,
   type ContactFormValues,
 } from '../utils/contactValidation';
+import { AcademicProfileButtons } from './AcademicProfileButtons';
 import { ViewportReveal } from './MotionPrimitives';
 import { SectionHeader } from './SectionHeader';
+import { SpotlightCard } from './lab/SpotlightTiltCard';
 
 const INITIAL_VALUES: ContactFormValues = {
   fullName: '',
@@ -66,7 +68,7 @@ export function Contact({ prefilledSubject }: ContactProps) {
   return (
     <section
       id="contact"
-      className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[var(--bg-paper)] border-t border-[var(--hairline)] transition-colors duration-200"
+      className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-[var(--border-glass)] bg-[var(--bg-surface-strong)]/20"
     >
       <div className="max-w-[1280px] mx-auto">
         <SectionHeader
@@ -76,17 +78,17 @@ export function Contact({ prefilledSubject }: ContactProps) {
           subtitle="Illustrative contact coordinates and demonstration inquiry form for academic collaborations, keynote invitations, and doctoral mentorship questions."
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
-          <ViewportReveal distancePx={14} className="lg:col-span-5 space-y-8">
-            <div className="p-7 bg-[var(--bg-card)] border border-[var(--hairline-strong)] space-y-6 editorial-lift">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <ViewportReveal distancePx={14} className="lg:col-span-5 space-y-6">
+            <SpotlightCard className="p-7 space-y-6">
               <div>
-                <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[var(--accent)]">
+                <span className="font-mono text-[11px] font-semibold tracking-[0.18em] uppercase text-[var(--accent-primary)]">
                   {profileData.demoBadgeText}
                 </span>
-                <h3 className="mt-2 font-serif font-semibold text-2xl text-[var(--ink-primary)]">
+                <h3 className="mt-2 font-display font-semibold text-2xl text-[var(--ink-primary)]">
                   {profileData.fullName}
                 </h3>
-                <p className="mt-1 text-sm font-medium text-[var(--brand-primary)]">
+                <p className="mt-1 text-sm font-medium text-[var(--accent-secondary)]">
                   {profileData.designation}
                 </p>
                 <p className="text-sm text-[var(--ink-secondary)]">
@@ -94,10 +96,10 @@ export function Contact({ prefilledSubject }: ContactProps) {
                 </p>
               </div>
 
-              <div className="pt-5 border-t border-[var(--hairline)] space-y-4 text-sm">
+              <div className="pt-5 border-t border-[var(--border-glass)] space-y-4 text-sm">
                 <div className="flex items-start gap-3">
                   <MapPin
-                    className="w-4 h-4 text-[var(--brand-primary)] mt-1 shrink-0"
+                    className="w-4 h-4 text-[var(--accent-primary)] mt-1 shrink-0"
                     aria-hidden="true"
                   />
                   <div>
@@ -108,13 +110,13 @@ export function Contact({ prefilledSubject }: ContactProps) {
 
                 <div className="flex items-start gap-3">
                   <Mail
-                    className="w-4 h-4 text-[var(--brand-primary)] mt-1 shrink-0"
+                    className="w-4 h-4 text-[var(--accent-primary)] mt-1 shrink-0"
                     aria-hidden="true"
                   />
                   <div>
                     <a
                       href={`mailto:${profileData.email}`}
-                      className="font-medium text-[var(--brand-primary)] underline decoration-[var(--accent)]/60 underline-offset-4 hover:text-[var(--brand-hover)] transition-colors"
+                      className="font-medium text-[var(--accent-primary)] underline decoration-[var(--accent-primary)]/40 underline-offset-4 hover:brightness-110 transition-colors"
                     >
                       {profileData.email}
                     </a>
@@ -124,42 +126,52 @@ export function Contact({ prefilledSubject }: ContactProps) {
                   </div>
                 </div>
               </div>
-            </div>
+            </SpotlightCard>
 
-            <div>
-              <h4 className="text-xs font-semibold tracking-[0.16em] uppercase text-[var(--brand-primary)] mb-3">
-                Sample Academic Registry Profiles
-              </h4>
-              <ul className="divide-y divide-[var(--hairline)] border-y border-[var(--hairline)] bg-[var(--bg-card)]/70">
-                {profileData.demoAcademicLinks.map((link) => (
-                  <li key={link.id} className="py-3.5 px-4">
-                    <div className="flex items-center justify-between gap-2 text-sm">
-                      <span className="font-medium text-[var(--ink-primary)]">{link.label}</span>
-                      <span className="font-mono text-xs text-[var(--brand-primary)]">
-                        {link.handle}
-                      </span>
-                    </div>
-                    <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">{link.note}</p>
-                  </li>
-                ))}
-              </ul>
+            <div className="lab-glass p-5 sm:p-6 space-y-5">
+              <div>
+                <h4 className="font-mono text-xs font-semibold tracking-[0.16em] uppercase text-[var(--accent-primary)] mb-3">
+                  Academic &amp; Research Profiles
+                </h4>
+                <AcademicProfileButtons variant="card" />
+              </div>
+
+              <div className="pt-4 border-t border-[var(--border-glass)]">
+                <h4 className="font-mono text-xs font-semibold tracking-[0.16em] uppercase text-[var(--ink-secondary)] mb-3">
+                  Sample Academic Registry Identifiers
+                </h4>
+                <ul className="divide-y divide-[var(--border-glass)]">
+                  {profileData.demoAcademicLinks.map((link) => (
+                    <li key={link.id} className="py-3 first:pt-1 last:pb-1">
+                      <div className="flex items-center justify-between gap-2 text-sm">
+                        <span className="font-medium text-[var(--ink-primary)]">{link.label}</span>
+                        <span className="font-mono text-xs text-[var(--accent-primary)]">
+                          {link.handle}
+                        </span>
+                      </div>
+                      <p className="mt-0.5 text-xs text-[var(--ink-muted)]">{link.note}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </ViewportReveal>
 
           <ViewportReveal
-            delayMs={80}
+            delayMs={70}
             distancePx={14}
-            className="no-print lg:col-span-7 bg-[var(--bg-card)] border border-[var(--hairline-strong)] p-7 sm:p-9"
+            className="no-print lg:col-span-7 lab-glass-elevated p-7 sm:p-9"
           >
-            <div className="flex items-start gap-3 p-4 mb-6 bg-[var(--bg-tint)]/75 border border-[var(--hairline)] text-xs text-[var(--ink-primary)]">
+            <div className="flex items-start gap-3 p-4 mb-6 rounded-2xl bg-[var(--bg-surface-strong)]/80 border border-[var(--border-glass)] text-xs text-[var(--ink-secondary)]">
               <Info
-                className="w-4 h-4 text-[var(--brand-primary)] shrink-0 mt-0.5"
+                className="w-4 h-4 text-[var(--accent-primary)] shrink-0 mt-0.5"
                 aria-hidden="true"
               />
               <p className="leading-relaxed">
-                <strong>Template Demonstration Notice:</strong> This inquiry form validates inputs
-                and anti-spam checks locally in the browser. Because this portfolio displays
-                fictional sample credentials, no email is transmitted to a live mail server.
+                <strong className="text-[var(--ink-primary)]">Template Demonstration Notice:</strong>{' '}
+                This inquiry form validates inputs and anti-spam checks locally in the browser.
+                Because this portfolio displays fictional sample credentials, no email is
+                transmitted to a live mail server.
               </p>
             </div>
 
@@ -167,14 +179,14 @@ export function Contact({ prefilledSubject }: ContactProps) {
               <div
                 role="status"
                 aria-live="polite"
-                className="mb-6 p-4 bg-[var(--bg-tint)] border border-[var(--brand-primary)]/40 flex items-start gap-3 animate-item-in"
+                className="mb-6 p-4 rounded-2xl bg-[var(--glow-primary)] border border-[var(--accent-primary)]/45 flex items-start gap-3"
               >
                 <CheckCircle2
-                  className="w-5 h-5 text-[var(--brand-primary)] shrink-0 mt-0.5"
+                  className="w-5 h-5 text-[var(--accent-primary)] shrink-0 mt-0.5"
                   aria-hidden="true"
                 />
                 <div className="text-sm text-[var(--ink-primary)]">
-                  <p className="font-semibold text-[var(--brand-primary)]">
+                  <p className="font-semibold text-[var(--accent-primary)]">
                     Demonstration Inquiry Validated
                   </p>
                   <p className="mt-1 text-xs sm:text-sm text-[var(--ink-secondary)]">
@@ -189,7 +201,7 @@ export function Contact({ prefilledSubject }: ContactProps) {
             {errors.form && (
               <div
                 role="alert"
-                className="mb-6 p-4 bg-red-50 border border-red-300 text-sm text-red-900 animate-item-in"
+                className="mb-6 p-4 rounded-2xl bg-rose-500/12 border border-rose-500/45 text-sm text-rose-800"
               >
                 {errors.form}
               </div>
@@ -213,9 +225,9 @@ export function Contact({ prefilledSubject }: ContactProps) {
                 <div>
                   <label
                     htmlFor="contact-fullname"
-                    className="block text-xs font-semibold tracking-[0.14em] uppercase text-[var(--ink-primary)] mb-2"
+                    className="block font-mono text-xs font-medium tracking-[0.14em] uppercase text-[var(--ink-secondary)] mb-2"
                   >
-                    Full Name <span className="text-[var(--brand-primary)]">*</span>
+                    Full Name <span className="text-[var(--accent-primary)]">*</span>
                   </label>
                   <input
                     id="contact-fullname"
@@ -227,13 +239,10 @@ export function Contact({ prefilledSubject }: ContactProps) {
                     aria-invalid={Boolean(errors.fullName)}
                     aria-describedby={errors.fullName ? 'error-fullname' : undefined}
                     placeholder="Dr. Kavita Rao"
-                    className="w-full h-11 px-3.5 bg-[var(--bg-paper)]/65 border border-[var(--hairline-strong)] text-sm text-[var(--ink-primary)] focus:bg-[var(--bg-card)] focus:border-[var(--brand-primary)] transition-colors"
+                    className="w-full h-11 px-3.5 rounded-xl bg-[var(--bg-surface-strong)]/80 border border-[var(--border-glass)] text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-primary)] transition-colors"
                   />
                   {errors.fullName && (
-                    <p
-                      id="error-fullname"
-                      className="mt-1.5 text-xs text-red-700 font-medium animate-item-in"
-                    >
+                    <p id="error-fullname" className="mt-1.5 text-xs text-rose-700 font-medium">
                       {errors.fullName}
                     </p>
                   )}
@@ -242,9 +251,9 @@ export function Contact({ prefilledSubject }: ContactProps) {
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block text-xs font-semibold tracking-[0.14em] uppercase text-[var(--ink-primary)] mb-2"
+                    className="block font-mono text-xs font-medium tracking-[0.14em] uppercase text-[var(--ink-secondary)] mb-2"
                   >
-                    Email Address <span className="text-[var(--brand-primary)]">*</span>
+                    Email Address <span className="text-[var(--accent-primary)]">*</span>
                   </label>
                   <input
                     id="contact-email"
@@ -256,13 +265,10 @@ export function Contact({ prefilledSubject }: ContactProps) {
                     aria-invalid={Boolean(errors.email)}
                     aria-describedby={errors.email ? 'error-email' : undefined}
                     placeholder="name@institution.edu"
-                    className="w-full h-11 px-3.5 bg-[var(--bg-paper)]/65 border border-[var(--hairline-strong)] text-sm text-[var(--ink-primary)] focus:bg-[var(--bg-card)] focus:border-[var(--brand-primary)] transition-colors"
+                    className="w-full h-11 px-3.5 rounded-xl bg-[var(--bg-surface-strong)]/80 border border-[var(--border-glass)] text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-primary)] transition-colors"
                   />
                   {errors.email && (
-                    <p
-                      id="error-email"
-                      className="mt-1.5 text-xs text-red-700 font-medium animate-item-in"
-                    >
+                    <p id="error-email" className="mt-1.5 text-xs text-rose-700 font-medium">
                       {errors.email}
                     </p>
                   )}
@@ -272,9 +278,9 @@ export function Contact({ prefilledSubject }: ContactProps) {
               <div>
                 <label
                   htmlFor="contact-subject"
-                  className="block text-xs font-semibold tracking-[0.14em] uppercase text-[var(--ink-primary)] mb-2"
+                  className="block font-mono text-xs font-medium tracking-[0.14em] uppercase text-[var(--ink-secondary)] mb-2"
                 >
-                  Subject <span className="text-[var(--brand-primary)]">*</span>
+                  Subject <span className="text-[var(--accent-primary)]">*</span>
                 </label>
                 <input
                   id="contact-subject"
@@ -286,13 +292,10 @@ export function Contact({ prefilledSubject }: ContactProps) {
                   aria-invalid={Boolean(errors.subject)}
                   aria-describedby={errors.subject ? 'error-subject' : undefined}
                   placeholder="Research Collaboration / Seminar Invitation"
-                  className="w-full h-11 px-3.5 bg-[var(--bg-paper)]/65 border border-[var(--hairline-strong)] text-sm text-[var(--ink-primary)] focus:bg-[var(--bg-card)] focus:border-[var(--brand-primary)] transition-colors"
+                  className="w-full h-11 px-3.5 rounded-xl bg-[var(--bg-surface-strong)]/80 border border-[var(--border-glass)] text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-primary)] transition-colors"
                 />
                 {errors.subject && (
-                  <p
-                    id="error-subject"
-                    className="mt-1.5 text-xs text-red-700 font-medium animate-item-in"
-                  >
+                  <p id="error-subject" className="mt-1.5 text-xs text-rose-700 font-medium">
                     {errors.subject}
                   </p>
                 )}
@@ -301,9 +304,9 @@ export function Contact({ prefilledSubject }: ContactProps) {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block text-xs font-semibold tracking-[0.14em] uppercase text-[var(--ink-primary)] mb-2"
+                  className="block font-mono text-xs font-medium tracking-[0.14em] uppercase text-[var(--ink-secondary)] mb-2"
                 >
-                  Message <span className="text-[var(--brand-primary)]">*</span>
+                  Message <span className="text-[var(--accent-primary)]">*</span>
                 </label>
                 <textarea
                   id="contact-message"
@@ -315,13 +318,10 @@ export function Contact({ prefilledSubject }: ContactProps) {
                   aria-invalid={Boolean(errors.message)}
                   aria-describedby={errors.message ? 'error-message' : undefined}
                   placeholder="Share details regarding your academic inquiry..."
-                  className="w-full p-3.5 bg-[var(--bg-paper)]/65 border border-[var(--hairline-strong)] text-sm text-[var(--ink-primary)] focus:bg-[var(--bg-card)] focus:border-[var(--brand-primary)] transition-colors"
+                  className="w-full p-3.5 rounded-xl bg-[var(--bg-surface-strong)]/80 border border-[var(--border-glass)] text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-primary)] transition-colors"
                 />
                 {errors.message && (
-                  <p
-                    id="error-message"
-                    className="mt-1.5 text-xs text-red-700 font-medium animate-item-in"
-                  >
+                  <p id="error-message" className="mt-1.5 text-xs text-rose-700 font-medium">
                     {errors.message}
                   </p>
                 )}
@@ -330,14 +330,14 @@ export function Contact({ prefilledSubject }: ContactProps) {
               <div className="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm font-medium bg-[var(--brand-primary)] text-white hover:bg-[var(--brand-hover)] transition-all duration-150 hover:-translate-y-0.5 cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-semibold bg-[var(--accent-primary)] text-[var(--accent-ink)] hover:brightness-110 transition-all duration-150 hover:-translate-y-0.5 cursor-pointer"
                 >
-                  <Send className="w-4 h-4 text-[var(--accent)]" aria-hidden="true" />
+                  <Send className="w-4 h-4" aria-hidden="true" />
                   <span>Send Sample Inquiry</span>
                 </button>
 
-                <span className="text-xs text-[var(--ink-secondary)]">
-                  Protected by client-side validation &amp; honeypot check
+                <span className="font-mono text-xs text-[var(--ink-muted)]">
+                  Client-side validation &amp; honeypot protected
                 </span>
               </div>
             </form>

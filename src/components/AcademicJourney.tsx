@@ -1,12 +1,61 @@
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { educationHistory, experienceHistory } from '../data/journey';
-import { TimelineRailDraw, ViewportReveal } from './MotionPrimitives';
+import {
+  TimelineRailDraw,
+  ViewportReveal,
+  usePrefersReducedMotion,
+} from './MotionPrimitives';
 import { SectionHeader } from './SectionHeader';
+import { SpotlightCard } from './lab/SpotlightTiltCard';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function AcademicJourney() {
+  const reducedMotion = usePrefersReducedMotion();
+  const pinSectionRef = useRef<HTMLDivElement | null>(null);
+  const clipRef = useRef<HTMLDivElement | null>(null);
+  const trackRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (reducedMotion) return;
+    const pinEl = pinSectionRef.current;
+    const clipEl = clipRef.current;
+    const trackEl = trackRef.current;
+    if (!pinEl || !clipEl || !trackEl) return;
+
+    const mm = gsap.matchMedia();
+
+    mm.add('(min-width: 1024px)', () => {
+      const getScrollDistance = () =>
+        Math.max(0, trackEl.scrollWidth - clipEl.clientWidth);
+
+      if (getScrollDistance() <= 24) return;
+
+      gsap.to(trackEl, {
+        x: () => -getScrollDistance(),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: pinEl,
+          pin: true,
+          scrub: 0.75,
+          start: 'top 100px',
+          end: () => `+=${Math.max(240, getScrollDistance() + 140)}`,
+          invalidateOnRefresh: true,
+        },
+      });
+    });
+
+    return () => {
+      mm.revert();
+    };
+  }, [reducedMotion]);
+
   return (
     <section
       id="journey"
-      className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[var(--bg-tint)]/55 border-y border-[var(--hairline)] transition-colors duration-200"
+      className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-y border-[var(--border-glass)] bg-[var(--bg-surface-strong)]/25 overflow-x-clip"
     >
       <div className="max-w-[1280px] mx-auto">
         <SectionHeader
@@ -16,93 +65,119 @@ export function AcademicJourney() {
           subtitle="Illustrative progression across foundational chemical engineering training, doctoral materials research, and academic leadership."
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            <div className="flex items-center justify-between pb-4 mb-8 border-b border-[var(--hairline-strong)]">
-              <h3 className="font-serif font-semibold text-2xl text-[var(--ink-primary)]">
-                Education
+        {/* Pinned Horizontal Education Track (Desktop GSAP ScrollTrigger, responsive grid below lg) */}
+        <div ref={pinSectionRef} className="mb-16 sm:mb-20">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-7 border-b border-[var(--border-glass)]">
+            <div className="flex items-center gap-3">
+              <h3 className="font-display font-semibold text-2xl text-[var(--ink-primary)]">
+                Education Milestones
               </h3>
-              <span className="text-xs tracking-[0.16em] uppercase text-[var(--ink-secondary)]">
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] px-2.5 py-0.5 rounded-full border border-[var(--border-glass)] text-[var(--accent-primary)]">
                 2001 – 2008
               </span>
             </div>
-
-            <TimelineRailDraw lineColorClass="bg-[var(--accent)]/65">
-              {educationHistory.map((item, idx) => (
-                <li key={item.id} className="pl-7 relative">
-                  <span
-                    aria-hidden="true"
-                    className="absolute -left-[4.5px] top-1.5 w-2.5 h-2.5 bg-[var(--bg-paper)] border-2 border-[var(--accent)]"
-                  />
-                  <ViewportReveal delayMs={idx * 90} distancePx={12}>
-                    <div className="text-xs font-semibold tracking-[0.18em] text-[var(--brand-primary)] tabular-nums">
-                      {item.year}
-                    </div>
-                    <h4 className="mt-1 font-serif font-semibold text-xl text-[var(--ink-primary)]">
-                      {item.degree}
-                    </h4>
-                    <p className="mt-1 text-sm font-medium text-[var(--ink-primary)]/85">
-                      {item.institution}
-                    </p>
-                    <p className="text-xs text-[var(--ink-secondary)]">{item.location}</p>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                      {item.focus}
-                    </p>
-                  </ViewportReveal>
-                </li>
-              ))}
-            </TimelineRailDraw>
+            <span className="hidden lg:inline font-mono text-[11px] tracking-[0.14em] uppercase text-[var(--ink-muted)]">
+              Scroll to traverse chronology →
+            </span>
           </div>
 
-          <div className="lg:col-span-7">
-            <div className="flex items-center justify-between pb-4 mb-8 border-b border-[var(--hairline-strong)]">
-              <h3 className="font-serif font-semibold text-2xl text-[var(--ink-primary)]">
-                Professional Experience
-              </h3>
-              <span className="text-xs tracking-[0.16em] uppercase text-[var(--ink-secondary)]">
-                2008 – Present
-              </span>
-            </div>
-
-            <TimelineRailDraw lineColorClass="bg-[var(--brand-primary)]/40" className="space-y-10">
-              {experienceHistory.map((item, idx) => (
-                <li key={item.id} className="pl-7 relative">
-                  <span
-                    aria-hidden="true"
-                    className="absolute -left-[5.5px] top-1.5 w-3 h-3 bg-[var(--brand-primary)] border-2 border-[var(--bg-paper)]"
-                  />
-                  <ViewportReveal delayMs={idx * 110} distancePx={14}>
-                    <div className="inline-block text-xs font-semibold tracking-[0.16em] uppercase text-[var(--accent)] tabular-nums">
-                      {item.period}
+          <div ref={clipRef} className="overflow-hidden py-1.5">
+            <div
+              ref={trackRef}
+              className="grid grid-cols-1 md:grid-cols-3 lg:flex lg:flex-nowrap gap-6 will-change-transform"
+            >
+              {educationHistory.map((item, idx) => (
+                <div
+                  key={item.id}
+                  className="lg:w-[460px] xl:w-[490px] shrink-0"
+                >
+                <SpotlightCard className="p-6 sm:p-7 h-full flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between gap-3 mb-4">
+                      <span className="font-mono text-2xl sm:text-3xl font-semibold text-[var(--accent-primary)] tabular-nums">
+                        {item.year}
+                      </span>
+                      <span className="font-mono text-[11px] px-2.5 py-1 rounded-full border border-[var(--border-glass)] text-[var(--ink-secondary)]">
+                        Stage 0{idx + 1}
+                      </span>
                     </div>
-                    <h4 className="mt-1 font-serif font-semibold text-2xl text-[var(--ink-primary)]">
+                    <h4 className="font-display font-semibold text-xl sm:text-2xl text-[var(--ink-primary)]">
+                      {item.degree}
+                    </h4>
+                    <p className="mt-1.5 text-sm font-medium text-[var(--accent-secondary)]">
+                      {item.institution}
+                    </p>
+                    <p className="font-mono text-xs text-[var(--ink-muted)] mt-0.5">
+                      {item.location}
+                    </p>
+                  </div>
+                  <p className="mt-5 pt-4 border-t border-[var(--border-glass)] text-sm leading-relaxed text-[var(--ink-secondary)]">
+                    {item.focus}
+                  </p>
+                </SpotlightCard>
+              </div>
+            ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Vertical Animated Experience Appointments */}
+        <div>
+          <div className="flex items-center justify-between pb-4 mb-8 border-b border-[var(--border-glass)]">
+            <h3 className="font-display font-semibold text-2xl text-[var(--ink-primary)]">
+              Professional Experience
+            </h3>
+            <span className="font-mono text-xs tracking-[0.16em] uppercase text-[var(--accent-primary)]">
+              2008 – Present
+            </span>
+          </div>
+
+          <TimelineRailDraw className="space-y-8">
+            {experienceHistory.map((item, idx) => (
+              <li key={item.id} className="pl-7 relative">
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-[5.5px] top-6 w-3 h-3 rounded-full bg-[var(--accent-primary)] shadow-[0_0_12px_var(--accent-primary)] border-2 border-[var(--bg-base)]"
+                />
+                <ViewportReveal delayMs={idx * 90} distancePx={14}>
+                  <SpotlightCard className="p-6 sm:p-7">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                      <span className="font-mono text-xs font-semibold tracking-[0.16em] uppercase text-[var(--accent-primary)] tabular-nums">
+                        {item.period}
+                      </span>
+                      <span className="font-mono text-[11px] text-[var(--ink-muted)]">
+                        {item.department}
+                      </span>
+                    </div>
+
+                    <h4 className="font-display font-semibold text-2xl text-[var(--ink-primary)]">
                       {item.role}
                     </h4>
-                    <p className="mt-1 text-sm font-medium text-[var(--brand-primary)]">
-                      {item.institution} · {item.department}
+                    <p className="mt-1 text-sm font-medium text-[var(--accent-secondary)]">
+                      {item.institution}
                     </p>
-                    <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-[var(--ink-primary)]/85 max-w-prose">
+                    <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-[var(--ink-secondary)] max-w-3xl">
                       {item.summary}
                     </p>
 
-                    <ul className="mt-4 space-y-2 border-t border-[var(--hairline)] pt-4">
+                    <ul className="mt-5 space-y-2 border-t border-[var(--border-glass)] pt-4">
                       {item.highlights.map((highlight) => (
                         <li
                           key={highlight}
                           className="text-sm text-[var(--ink-secondary)] flex items-start gap-2.5"
                         >
-                          <span aria-hidden="true" className="text-[var(--accent)] mt-1">
+                          <span aria-hidden="true" className="text-[var(--accent-primary)] mt-0.5">
                             —
                           </span>
                           <span>{highlight}</span>
                         </li>
                       ))}
                     </ul>
-                  </ViewportReveal>
-                </li>
-              ))}
-            </TimelineRailDraw>
-          </div>
+                  </SpotlightCard>
+                </ViewportReveal>
+              </li>
+            ))}
+          </TimelineRailDraw>
         </div>
       </div>
     </section>

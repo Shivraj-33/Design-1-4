@@ -108,7 +108,7 @@ export function ViewportReveal({
   children,
   className = '',
   delayMs = 0,
-  distancePx = 14,
+  distancePx = 16,
   threshold = 0.06,
 }: ViewportRevealProps) {
   const { ref, hasEntered } = useOnceInView<HTMLDivElement>(threshold);
@@ -126,7 +126,7 @@ export function ViewportReveal({
               opacity: hasEntered ? 1 : 0,
               transform: hasEntered ? 'translate3d(0, 0, 0)' : `translate3d(0, ${distancePx}px, 0)`,
               transitionProperty: 'opacity, transform',
-              transitionDuration: '520ms',
+              transitionDuration: '560ms',
               transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
               transitionDelay: hasEntered ? `${delayMs}ms` : '0ms',
             }
@@ -145,7 +145,7 @@ interface TimelineRailDrawProps {
 
 export function TimelineRailDraw({
   children,
-  lineColorClass = 'bg-[var(--accent)]/60',
+  lineColorClass = 'bg-gradient-to-b from-[var(--accent-primary)] via-[var(--accent-secondary)] to-[var(--border-glass)]',
   className = '',
 }: TimelineRailDrawProps) {
   const { ref, hasEntered } = useOnceInView<HTMLDivElement>(0.08);
@@ -162,11 +162,11 @@ export function TimelineRailDraw({
             ? undefined
             : {
                 transform: hasEntered ? 'scaleY(1)' : 'scaleY(0)',
-                transition: 'transform 760ms cubic-bezier(0.16, 1, 0.3, 1)',
+                transition: 'transform 780ms cubic-bezier(0.16, 1, 0.3, 1)',
               }
         }
       />
-      <ol className={`space-y-9 ${className}`}>{children}</ol>
+      <ol className={`space-y-8 ${className}`}>{children}</ol>
     </div>
   );
 }
@@ -232,7 +232,7 @@ interface ParallaxFrameProps {
 
 export function ParallaxFrame({
   children,
-  maxShiftPx = 16,
+  maxShiftPx = 18,
   className = '',
 }: ParallaxFrameProps) {
   const ref = useRef<HTMLDivElement | null>(null);
@@ -295,7 +295,7 @@ export function ParallaxFrame({
   );
 }
 
-export function ReadingProgressBar() {
+export function ReadingProgressBar({ className = '' }: { className?: string }) {
   const reducedMotion = usePrefersReducedMotion();
   const [progress, setProgress] = useState(0);
 
@@ -332,14 +332,14 @@ export function ReadingProgressBar() {
   return (
     <div
       aria-hidden="true"
-      className="absolute left-0 right-0 bottom-0 h-[2px] bg-[var(--hairline)] pointer-events-none overflow-hidden"
+      className={`no-print fixed top-0 left-0 right-0 z-50 h-[2.5px] bg-transparent pointer-events-none overflow-hidden ${className}`}
     >
       <div
         data-testid="reading-progress-bar"
-        className="h-full w-full bg-[var(--accent)] origin-left"
+        className="h-full w-full origin-left bg-gradient-to-r from-[var(--accent-primary)] via-[var(--accent-secondary)] to-[var(--accent-amber)]"
         style={{
           transform: `scaleX(${progress})`,
-          transition: reducedMotion ? 'none' : 'transform 90ms linear',
+          transition: reducedMotion ? 'none' : 'transform 85ms linear',
         }}
       />
     </div>

@@ -1,39 +1,50 @@
 import { profileData } from '../data/profile';
+import { AcademicProfileButtons } from './AcademicProfileButtons';
 import { ViewportReveal } from './MotionPrimitives';
 import { NAV_ITEMS } from './Navbar';
 
-export function Footer() {
+interface FooterProps {
+  onNavigate?: (sectionId: string) => void;
+}
+
+export function Footer({ onNavigate }: FooterProps) {
   return (
-    <footer className="bg-[var(--bg-footer)] text-white border-t border-[var(--accent)]/40 transition-colors duration-200">
+    <footer className="bg-[var(--bg-surface-strong)]/65 text-[var(--ink-primary)] border-t border-[var(--border-glass)]">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
         <ViewportReveal distancePx={12}>
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/15">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[var(--border-glass)]">
             <div className="md:col-span-5 space-y-3">
-              <p className="text-[11px] font-medium tracking-[0.2em] uppercase text-[var(--accent)]">
+              <p className="font-mono text-[11px] font-medium tracking-[0.2em] uppercase text-[var(--accent-primary)]">
                 {profileData.demoBadgeText}
               </p>
-              <h2 className="font-serif font-semibold text-2xl sm:text-3xl text-white">
+              <h2 className="font-display font-semibold text-2xl sm:text-3xl text-[var(--ink-primary)]">
                 {profileData.fullName}
               </h2>
-              <p className="text-sm text-white/85">{profileData.designation}</p>
-              <p className="text-sm text-white/70">
+              <p className="text-sm text-[var(--ink-secondary)]">{profileData.designation}</p>
+              <p className="text-sm text-[var(--ink-secondary)]">
                 {profileData.department} · {profileData.institution}
               </p>
-              <p className="text-xs text-white/65">{profileData.location}</p>
+              <p className="font-mono text-xs text-[var(--ink-muted)]">{profileData.location}</p>
             </div>
 
             <div className="no-print md:col-span-4">
-              <h3 className="text-xs font-semibold tracking-[0.16em] uppercase text-[var(--accent)] mb-4">
-                Monograph Index
+              <h3 className="font-mono text-xs font-semibold tracking-[0.16em] uppercase text-[var(--accent-primary)] mb-4">
+                Portfolio Sections
               </h3>
               <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm">
                 {NAV_ITEMS.map((item) => (
                   <li key={item.id}>
                     <a
                       href={`#${item.id}`}
-                      className="text-white/80 hover:text-white underline-offset-4 hover:underline transition-colors inline-flex items-baseline gap-1.5"
+                      onClick={(e) => {
+                        if (onNavigate) {
+                          e.preventDefault();
+                          onNavigate(item.id);
+                        }
+                      }}
+                      className="text-[var(--ink-secondary)] hover:text-[var(--accent-primary)] transition-colors inline-flex items-baseline gap-1.5"
                     >
-                      <span className="text-[10px] tabular-nums text-[var(--accent)]">
+                      <span className="font-mono text-[10px] tabular-nums text-[var(--accent-primary)]">
                         {item.code}
                       </span>
                       <span>{item.label}</span>
@@ -43,19 +54,22 @@ export function Footer() {
               </ul>
             </div>
 
-            <div className="md:col-span-3 space-y-3">
-              <h3 className="text-xs font-semibold tracking-[0.16em] uppercase text-[var(--accent)]">
-                Correspondence
+            <div className="md:col-span-3 space-y-3.5">
+              <h3 className="font-mono text-xs font-semibold tracking-[0.16em] uppercase text-[var(--accent-primary)]">
+                Correspondence &amp; Profiles
               </h3>
               <p className="text-sm">
                 <a
                   href={`mailto:${profileData.email}`}
-                  className="text-white hover:text-[var(--accent)] underline decoration-white/30 underline-offset-4 transition-colors"
+                  className="text-[var(--ink-primary)] hover:text-[var(--accent-primary)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors"
                 >
                   {profileData.email}
                 </a>
               </p>
-              <p className="text-xs text-white/70 leading-relaxed">
+              <div className="no-print">
+                <AcademicProfileButtons variant="footer" />
+              </div>
+              <p className="text-xs text-[var(--ink-secondary)] leading-relaxed">
                 Reusable commercial academic portfolio master template. Replace centralized profile
                 files prior to institutional deployment.
               </p>
@@ -63,19 +77,19 @@ export function Footer() {
           </div>
         </ViewportReveal>
 
-        <div className="pt-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-xs text-white/75">
+        <div className="pt-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-xs text-[var(--ink-secondary)]">
           <p>
             © {new Date().getFullYear()} {profileData.fullName} (Sample Portfolio Template). All
             illustrative content.
           </p>
 
-          <p className="text-white/85">
+          <p className="text-[var(--ink-primary)]">
             {profileData.incubationCredit.prefix}{' '}
             <a
               href={profileData.incubationCredit.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-[var(--accent)] hover:text-white underline underline-offset-4 transition-colors"
+              className="font-medium text-[var(--accent-primary)] hover:underline underline-offset-4 transition-colors"
             >
               {profileData.incubationCredit.linkText}
             </a>

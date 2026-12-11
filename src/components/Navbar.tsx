@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { Download, Menu, Printer, X } from 'lucide-react';
+import { motion } from 'motion/react';
+import { Eye, Menu, X } from 'lucide-react';
 import { profileData } from '../data/profile';
-import { ReadingProgressBar } from './MotionPrimitives';
+import { usePrefersReducedMotion } from './MotionPrimitives';
 
 export interface NavItem {
   id: string;
@@ -24,17 +25,22 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'contact', code: '10', label: 'Correspondence', shortLabel: 'Contact' },
 ];
 
-const HEADER_LINKS = NAV_ITEMS.filter((item) => item.id !== 'home');
+const DESKTOP_LINKS = NAV_ITEMS.filter((item) => item.id !== 'home');
 
 interface NavbarProps {
   activeSection: string;
-  onDownloadCv: () => void;
-  onPrintDossier: () => void;
+  onNavigate: (sectionId: string) => void;
+  onPreviewCv: () => void;
 }
 
-export function Navbar({ activeSection, onDownloadCv, onPrintDossier }: NavbarProps) {
+export function Navbar({
+  activeSection,
+  onNavigate,
+  onPreviewCv,
+}: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const headerRef = useRef<HTMLElement | null>(null);
+  const reducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -58,57 +64,74 @@ export function Navbar({ activeSection, onDownloadCv, onPrintDossier }: NavbarPr
     };
   }, [mobileOpen]);
 
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
+    e.preventDefault();
+    setMobileOpen(false);
+    onNavigate(sectionId);
+  };
+
   return (
     <header
       ref={headerRef}
-      className="no-print sticky top-0 z-40 bg-[var(--bg-paper)]/95 backdrop-blur-md border-b border-[var(--hairline)] transition-colors duration-200"
+      className="no-print fixed top-3 sm:top-4 inset-x-0 z-40 pointer-events-none px-3 sm:px-6"
     >
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3 xl:gap-4">
+      <div className="pointer-events-auto max-w-[1320px] mx-auto rounded-full bg-[var(--bg-pill)] border border-[var(--border-glass)] backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.28)] px-3.5 sm:px-4 xl:px-5 h-13 sm:h-14 flex items-center justify-between gap-2 xl:gap-3">
         <a
           href="#home"
-          onClick={() => setMobileOpen(false)}
-          className="font-serif text-lg sm:text-xl font-semibold tracking-tight text-[var(--ink-primary)] hover:text-[var(--brand-primary)] transition-colors whitespace-nowrap shrink-0"
+          onClick={(e) => handleLinkClick(e, 'home')}
+          className="inline-flex items-center gap-2 xl:gap-2.5 font-display text-sm xl:text-base font-semibold tracking-tight text-[var(--ink-primary)] hover:text-[var(--accent-primary)] transition-colors whitespace-nowrap shrink-0 pl-0.5 xl:pl-1"
         >
-          {profileData.shortBrandName}
+          <span
+            aria-hidden="true"
+            className="w-2.5 h-2.5 rounded-full bg-[var(--accent-primary)] shadow-[0_0_12px_var(--accent-primary)]"
+          />
+          <span>{profileData.shortBrandName}</span>
         </a>
 
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-3 xl:gap-5"
+          className="hidden lg:flex items-center gap-0.5 rounded-full bg-[var(--bg-surface)]/70 border border-[var(--border-glass)] p-1 min-w-0"
         >
-          {HEADER_LINKS.map((item) => {
+          {DESKTOP_LINKS.map((item) => {
             const isActive = activeSection === item.id;
             return (
               <a
                 key={item.id}
                 href={`#${item.id}`}
+                onClick={(e) => handleLinkClick(e, item.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative py-2 text-[12px] xl:text-[13px] font-medium whitespace-nowrap transition-colors ${
+                className={`relative px-1.5 xl:px-2.5 py-1.5 rounded-full text-[11px] xl:text-xs font-medium whitespace-nowrap transition-colors ${
                   isActive
-                    ? 'text-[var(--brand-primary)]'
+                    ? 'text-[var(--accent-ink)]'
                     : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                 }`}
               >
-                {item.shortLabel}
-                <span
-                  aria-hidden="true"
-                  className={`absolute left-0 right-0 bottom-0 h-[2px] bg-[var(--accent)] transition-transform duration-200 origin-left ${
-                    isActive ? 'scale-x-100' : 'scale-x-0'
-                  }`}
-                />
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-active-pill"
+                    transition={
+                      reducedMotion
+                        ? { duration: 0 }
+                        : { type: 'spring', stiffness: 420, damping: 34 }
+                    }
+                    className="absolute inset-0 rounded-full bg-[var(--accent-primary)]"
+                    aria-hidden="true"
+                  />
+                )}
+                <span className="relative z-10">{item.shortLabel}</span>
               </a>
             );
           })}
         </nav>
 
-        <div className="flex items-center gap-2.5 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
-            onClick={onDownloadCv}
-            className="hidden sm:inline-flex items-center gap-2 px-4 py-2 text-xs font-medium tracking-wide bg-[var(--brand-primary)] text-white hover:bg-[var(--brand-hover)] transition-all duration-150 hover:-translate-y-px whitespace-nowrap shrink-0 cursor-pointer"
+            onClick={onPreviewCv}
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 xl:px-3.5 py-2 rounded-full text-[11.5px] xl:text-xs font-semibold bg-[var(--accent-primary)] text-[var(--accent-ink)] hover:brightness-110 transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <Download className="w-3.5 h-3.5 text-[var(--accent)]" aria-hidden="true" />
-            <span>Download CV</span>
+            <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Preview CV</span>
           </button>
 
           <button
@@ -117,12 +140,12 @@ export function Navbar({ activeSection, onDownloadCv, onPrintDossier }: NavbarPr
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="lg:hidden inline-flex items-center justify-center w-11 h-11 text-[var(--ink-primary)] border border-[var(--hairline-strong)] bg-[var(--bg-card)]/80 hover:bg-[var(--bg-card)] transition-colors cursor-pointer"
+            className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full text-[var(--ink-primary)] border border-[var(--border-glass)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
           >
             {mobileOpen ? (
-              <X className="w-5 h-5" aria-hidden="true" />
+              <X className="w-4 h-4" aria-hidden="true" />
             ) : (
-              <Menu className="w-5 h-5" aria-hidden="true" />
+              <Menu className="w-4 h-4" aria-hidden="true" />
             )}
           </button>
         </div>
@@ -131,12 +154,9 @@ export function Navbar({ activeSection, onDownloadCv, onPrintDossier }: NavbarPr
       {mobileOpen && (
         <div
           id="mobile-navigation-drawer"
-          className="lg:hidden border-t border-[var(--hairline)] bg-[var(--bg-paper)] px-5 py-5 shadow-xl max-h-[82vh] overflow-y-auto animate-item-in"
+          className="pointer-events-auto lg:hidden mt-2.5 max-w-[1220px] mx-auto lab-glass-elevated p-5 shadow-2xl max-h-[78vh] overflow-y-auto"
         >
-          <nav
-            aria-label="Mobile navigation"
-            className="flex flex-col divide-y divide-[var(--hairline)]"
-          >
+          <nav aria-label="Mobile navigation" className="grid grid-cols-1 sm:grid-cols-2 gap-1">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
               return (
@@ -144,57 +164,39 @@ export function Navbar({ activeSection, onDownloadCv, onPrintDossier }: NavbarPr
                   key={item.id}
                   href={`#${item.id}`}
                   aria-current={isActive ? 'page' : undefined}
-                  onClick={() => setMobileOpen(false)}
-                  className={`py-2.5 text-sm font-medium flex items-center justify-between transition-colors ${
+                  onClick={(e) => handleLinkClick(e, item.id)}
+                  className={`px-3 py-2 rounded-xl text-sm font-medium flex items-center justify-between transition-colors ${
                     isActive
-                      ? 'text-[var(--brand-primary)]'
-                      : 'text-[var(--ink-primary)] hover:text-[var(--brand-primary)]'
+                      ? 'bg-[var(--glow-primary)] text-[var(--ink-primary)]'
+                      : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                   }`}
                 >
                   <span className="flex items-center gap-2.5">
-                    <span className="text-[11px] tabular-nums text-[var(--accent)]">
+                    <span className="font-mono text-[11px] tabular-nums text-[var(--accent-primary)]">
                       {item.code}
                     </span>
                     <span>{item.label}</span>
                   </span>
-                  {isActive && (
-                    <span className="text-[10px] tracking-[0.16em] uppercase text-[var(--accent)]">
-                      Active
-                    </span>
-                  )}
                 </a>
               );
             })}
           </nav>
 
-          <div className="pt-4 mt-3 border-t border-[var(--hairline)] grid grid-cols-2 gap-2">
+          <div className="pt-4 mt-3 border-t border-[var(--border-glass)]">
             <button
               type="button"
               onClick={() => {
                 setMobileOpen(false);
-                onDownloadCv();
+                onPreviewCv();
               }}
-              className="inline-flex items-center justify-center gap-2 px-4 py-3 text-xs font-medium bg-[var(--brand-primary)] text-white cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold bg-[var(--accent-primary)] text-[var(--accent-ink)] cursor-pointer"
             >
-              <Download className="w-4 h-4 text-[var(--accent)]" aria-hidden="true" />
-              <span>Download CV</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onPrintDossier();
-              }}
-              className="inline-flex items-center justify-center gap-2 px-4 py-3 text-xs font-medium border border-[var(--hairline-strong)] text-[var(--ink-primary)] cursor-pointer"
-            >
-              <Printer className="w-4 h-4 text-[var(--brand-primary)]" aria-hidden="true" />
-              <span>Print Dossier</span>
+              <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Preview CV</span>
             </button>
           </div>
         </div>
       )}
-
-      <ReadingProgressBar />
     </header>
   );
 }

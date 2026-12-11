@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react';
 import { useOnceInView, usePrefersReducedMotion } from './MotionPrimitives';
+import { BlurText } from './lab/MotionText';
 
 interface SectionHeaderProps {
   index: string;
   eyebrow: string;
   title: string;
   subtitle?: string;
-  theme?: 'light' | 'dark';
   rightSlot?: ReactNode;
 }
 
@@ -15,78 +15,51 @@ export function SectionHeader({
   eyebrow,
   title,
   subtitle,
-  theme = 'light',
   rightSlot,
 }: SectionHeaderProps) {
-  const isDark = theme === 'dark';
   const { ref, hasEntered } = useOnceInView<HTMLDivElement>(0.08);
   const reducedMotion = usePrefersReducedMotion();
 
   return (
     <div
       ref={ref}
-      data-motion-reveal=""
-      className={`border-b pb-8 mb-12 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 ${
-        isDark ? 'border-white/15' : 'border-[var(--hairline-strong)]'
-      }`}
-      style={
-        reducedMotion
-          ? undefined
-          : {
-              opacity: hasEntered ? 1 : 0,
-              transform: hasEntered ? 'translate3d(0, 0, 0)' : 'translate3d(0, 14px, 0)',
-              transition:
-                'opacity 500ms cubic-bezier(0.16, 1, 0.3, 1), transform 500ms cubic-bezier(0.16, 1, 0.3, 1)',
-            }
-      }
+      className="border-b border-[var(--border-glass)] pb-8 mb-12 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6"
     >
       <div className="max-w-3xl">
         <div className="flex items-center gap-3 mb-4">
-          <span
-            className={`text-xs font-medium tracking-[0.22em] tabular-nums ${
-              isDark ? 'text-[var(--accent)]' : 'text-[var(--brand-primary)]'
-            }`}
-          >
+          <span className="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full border border-[var(--border-glass)] bg-[var(--bg-surface)] font-mono text-xs font-medium tracking-[0.18em] text-[var(--accent-primary)] tabular-nums">
             {index}
           </span>
           <span
             aria-hidden="true"
             data-motion-rail=""
-            className={`h-px w-8 origin-left bg-[var(--accent)] ${isDark ? 'opacity-80' : ''}`}
+            className="h-px w-10 origin-left bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-secondary)]"
             style={
               reducedMotion
                 ? undefined
                 : {
                     transform: hasEntered ? 'scaleX(1)' : 'scaleX(0)',
-                    transition: 'transform 560ms cubic-bezier(0.16, 1, 0.3, 1) 120ms',
+                    transition: 'transform 620ms cubic-bezier(0.16, 1, 0.3, 1) 100ms',
                   }
             }
           />
-          <span
-            className={`text-xs font-medium tracking-[0.16em] uppercase ${
-              isDark ? 'text-white/75' : 'text-[var(--ink-secondary)]'
-            }`}
-          >
+          <span className="font-mono text-xs font-medium tracking-[0.18em] uppercase text-[var(--ink-secondary)]">
             {eyebrow}
           </span>
         </div>
 
-        <h2
-          className={`font-serif font-semibold text-3xl sm:text-4xl lg:text-[2.625rem] leading-[1.16] tracking-tight ${
-            isDark ? 'text-white' : 'text-[var(--ink-primary)]'
-          }`}
-        >
-          {title}
-        </h2>
+        <BlurText>
+          <h2 className="font-display font-semibold text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.08] tracking-tight text-[var(--ink-primary)]">
+            {title}
+          </h2>
+        </BlurText>
 
         {subtitle && (
-          <p
-            className={`mt-4 text-base sm:text-[17px] leading-relaxed max-w-2xl ${
-              isDark ? 'text-white/80' : 'text-[var(--ink-secondary)]'
-            }`}
-          >
-            {subtitle}
-          </p>
+          <BlurText delayMs={70}>
+            <p className="mt-4 text-base sm:text-[17px] leading-relaxed max-w-2xl text-[var(--ink-secondary)]">
+              {subtitle}
+            </p>
+          </BlurText>
         )}
       </div>
 

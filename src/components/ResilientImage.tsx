@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BookOpen } from 'lucide-react';
+import { Atom } from 'lucide-react';
 
 interface ResilientImageProps {
   src: string;
@@ -29,10 +29,10 @@ export function ResilientImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center bg-[var(--bg-tint)] text-[var(--brand-primary)] p-6 text-center border border-[var(--hairline)] ${wrapperClassName}`}
+        className={`flex flex-col items-center justify-center bg-[var(--bg-surface-strong)] text-[var(--ink-primary)] p-6 text-center border border-[var(--border-glass)] ${wrapperClassName}`}
       >
-        <BookOpen className="w-7 h-7 mb-2 text-[var(--accent)]" aria-hidden="true" />
-        <span className="font-serif text-sm text-[var(--ink-primary)] max-w-xs">
+        <Atom className="w-7 h-7 mb-2.5 text-[var(--accent-primary)]" aria-hidden="true" />
+        <span className="font-display text-sm text-[var(--ink-primary)] max-w-xs">
           {fallbackTitle || alt}
         </span>
       </div>

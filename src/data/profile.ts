@@ -22,6 +22,14 @@ export interface DemoAcademicLink {
   note: string;
 }
 
+export interface AcademicSocialProfile {
+  id: 'linkedin' | 'google-scholar' | 'researchgate' | 'orcid';
+  label: string;
+  shortLabel: string;
+  url: string;
+  handle: string;
+}
+
 export interface ProfileData {
   demoBadgeText: string;
   fullName: string;
@@ -58,6 +66,7 @@ export interface ProfileData {
     areasOfExpertise: string[];
   };
   demoAcademicLinks: DemoAcademicLink[];
+  academicProfiles: AcademicSocialProfile[];
   cvMeta: {
     fileName: string;
     versionLabel: string;
@@ -180,6 +189,36 @@ export const profileData: ProfileData = {
       label: 'Faculty Directory (Sample)',
       handle: 'mist-pune.example/faculty/a-mehta',
       note: 'Illustrative institutional listing',
+    },
+  ],
+  academicProfiles: [
+    {
+      id: 'linkedin',
+      label: 'LinkedIn',
+      shortLabel: 'LinkedIn',
+      url: 'https://www.linkedin.com',
+      handle: 'in/arjun-mehta-materials',
+    },
+    {
+      id: 'google-scholar',
+      label: 'Google Scholar',
+      shortLabel: 'Google Scholar',
+      url: 'https://scholar.google.com',
+      handle: 'meridian-materials-demo',
+    },
+    {
+      id: 'researchgate',
+      label: 'ResearchGate',
+      shortLabel: 'ResearchGate',
+      url: 'https://www.researchgate.net',
+      handle: 'Arjun-Mehta-Materials',
+    },
+    {
+      id: 'orcid',
+      label: 'ORCID Registry',
+      shortLabel: 'ORCID',
+      url: 'https://orcid.org',
+      handle: '0000-0000-0000-000X',
     },
   ],
   cvMeta: {

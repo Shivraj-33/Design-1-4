@@ -1,11 +1,13 @@
 /**
  * CENTRALIZED THEME & DEMO ROLE PRESET CONFIGURATION
- * Supports real-time palette previews and role focus presets for Incubation Centre demos.
+ * Living Laboratory Edition Palettes with Dark/Light modes.
  */
 
-export type PortfolioThemeId = 'oxford' | 'ivory' | 'prussian' | 'obsidian';
+export type PortfolioThemeId = 'ember';
+export type ColorMode = 'light';
 
-export const DEFAULT_THEME_ID: PortfolioThemeId = 'prussian';
+export const DEFAULT_THEME_ID: PortfolioThemeId = 'ember';
+export const DEFAULT_COLOR_MODE: ColorMode = 'light';
 
 export interface ThemeOption {
   id: PortfolioThemeId;
@@ -17,32 +19,11 @@ export interface ThemeOption {
 
 export const THEME_OPTIONS: ThemeOption[] = [
   {
-    id: 'oxford',
-    name: 'Oxford Archival & Oxblood',
-    shortLabel: 'Oxblood',
-    subtitle: 'Alabaster · Oxblood · Antique Brass',
-    swatches: ['#F6F2EA', '#5C1F27', '#B08D57'],
-  },
-  {
-    id: 'ivory',
-    name: 'Warm Ivory & Forest Green',
-    shortLabel: 'Ivory',
-    subtitle: 'Warm Ivory · Forest · Champagne Gold',
-    swatches: ['#F7F5F0', '#263F35', '#B69A65'],
-  },
-  {
-    id: 'prussian',
-    name: 'Prussian Blueprint & Terracotta',
-    shortLabel: 'Prussian',
-    subtitle: 'Limestone · Prussian Ink · Terracotta',
-    swatches: ['#F4F4F0', '#1B365D', '#B85332'],
-  },
-  {
-    id: 'obsidian',
-    name: 'Bone Paper, Obsidian & Copper',
-    shortLabel: 'Obsidian',
-    subtitle: 'Bone Paper · Mineral Sage · Copper',
-    swatches: ['#F8F7F4', '#121619', '#C2885C'],
+    id: 'ember',
+    name: 'Thermal Crucible',
+    shortLabel: 'Ember',
+    subtitle: 'Warm Alabaster · Burnished Amber · Copper Rose',
+    swatches: ['#FBF7F3', '#B45309', '#BE123C'],
   },
 ];
 
